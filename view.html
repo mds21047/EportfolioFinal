@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="Depression, Comfort food, MYP, Design">
+    <meta name="description" content="This website was built to help cure depression.">
+    <title> Uncover the Veil </title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      .posts-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 20px;
+      }
+      .post-card {
+        background: rgba(255,255,255,0.1);
+        border-radius: 12px;
+        padding: 12px;
+        width: 200px;
+        text-align: center;
+      }
+      .post-card img {
+        width: 100%;
+        border-radius: 8px;
+        object-fit: cover;
+        height: 180px;
+      }
+      .post-card p {
+        margin-top: 8px;
+        font-size: 14px;
+      }
+      .no-posts {
+        text-align: center;
+        opacity: 0.6;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body class="extras">
+    <main class="mainsp">
+      <h1 class="extrat">View Posts</h1>
+      <p class="txts"> In this page, you can browse all of the different comfort foods people have uploaded.</p>
+      <div class="UPV">
+        <div class="posts-grid" id="postsGrid">
+          <!-- Posts load here -->
+        </div>
+      </div>
+    </main>
+    <footer class="footerback">
+      <a href="index.html">
+        <img src="https://uploads.onecompiler.io/446gsceby/44d7drw2z/download.png"
+        alt="back button"
+        class="bck">
+      </a>
+    </footer>
+ 
+    <script>
+      const posts = JSON.parse(localStorage.getItem('comfortFoods') || '[]');
+      const grid = document.getElementById('postsGrid');
+ 
+      if (posts.length === 0) {
+        grid.innerHTML = '<p class="no-posts">No posts yet — be the first to upload!</p>';
+      } else {
+        // Show newest posts first
+        posts.reverse().forEach(post => {
+          const card = document.createElement('div');
+          card.className = 'post-card';
+          card.innerHTML = `
+            <img src="${post.image}" alt="${post.caption}">
+            <p>${post.caption}</p>
+          `;
+          grid.appendChild(card);
+        });
+      }
+    </script>
+  </body>
+</html>
+ 

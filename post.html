@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="Depression, Comfort food, MYP, Design">
+    <meta name="description" content="This website was built to help cure depression.">
+    <title> Uncover the Veil </title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="extras">
+    <main class="mainsp">
+      <h1 class="extrat">Post</h1>
+      <p class="txts"> Feel free to upload any comfort food you eat which makes you feel better,
+      you may help someone struggling out.</p>
+      <div class="UPB">
+        <form class="post" id="postForm">
+          <label>Post:</label>
+          <br><br>
+          <input type="file" accept="image/*" id="imageInput">
+          <br><br>
+          <input type="text" placeholder="Caption" id="captionInput">
+          <br><br>
+          <button type="button" class="!post!" onclick="submitPost()">Post</button>
+        </form>
+      </div>
+    </main>
+    <footer class="footerback">
+      <a href="index.html">
+        <img src="https://uploads.onecompiler.io/446gsceby/44d7drw2z/download.png"
+        alt="back button"
+        class="bck">
+      </a>
+    </footer>
+ 
+    <script>
+      function submitPost() {
+        const caption = document.getElementById('captionInput').value;
+        const imageFile = document.getElementById('imageInput').files[0];
+ 
+        if (!imageFile) {
+          alert('Please select an image!');
+          return;
+        }
+ 
+        // Convert image to base64 so it can be stored in localStorage
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const posts = JSON.parse(localStorage.getItem('comfortFoods') || '[]');
+          posts.push({
+            caption: caption || 'No caption',
+            image: e.target.result,
+            id: Date.now()
+          });
+          localStorage.setItem('comfortFoods', JSON.stringify(posts));
+ 
+          // Redirect to view page
+          window.location.href = 'view.html';
+        };
+        reader.readAsDataURL(imageFile);
+      }
+    </script>
+  </body>
+</html>
+ 

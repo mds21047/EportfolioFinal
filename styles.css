@@ -1,0 +1,174 @@
+body {
+  font-family: Montserrat, sans-serif;
+  margin: 0;   
+  padding: 0;
+  background-color: white;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #2B47FF;
+  border-radius: 10px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+}
+
+.Logo {
+  width: 110px;
+  height: 110px;
+  margin-right: 15px;
+}
+
+.title {
+  color: white;
+  margin: 0;
+  font-size: 24px;
+}
+
+.navbar {
+  display: flex;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar ul li {
+  margin-left: 10px;
+  position: relative;
+}
+
+.navbar ul li a {
+  padding: 12px 25px;
+  color: white;
+  text-decoration: none;
+  display: block;
+  border-radius: 20px; 
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.navbar ul li a:hover {
+  background-color: #8AC5FF; 
+  color: white;
+}
+
+.navbar ul li ul.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  background-color: black;
+  padding: 0;
+  flex-direction: column;
+  border-radius: 10px;
+}
+
+.navbar ul li:hover ul.dropdown {
+  display: block;
+}
+
+.navbar ul li ul.dropdown li {
+  display: block;
+  background-color: #2B47FF;
+}
+
+.footer {
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-item {
+  margin: 3px;
+  color: white;
+}
+
+.introduction {
+  text-align: center;
+}
+
+.home {
+  margin: 30px;
+  padding-left: 80px;
+  padding-right: 80px;
+}
+.ttl {
+  text-align: center;
+  padding-top: 1px;
+}
+.bck {
+  width: 80px;
+  height: 80px;
+  padding-left: 10px;
+  text-align: center;
+  margin: auto;
+  position: center;
+}
+.email {
+  padding-left: 120px;
+  padding-top: 100px;
+}
+.mssg {
+  padding-left: 120px;
+}
+.message {
+  padding-left: 120px;
+}
+.theemail {
+  padding-top: 30px;
+}
+.develop {
+  padding-left: 200px;
+}
+.extrat {
+  text-align: center;
+}
+.mains {
+  background-color: #E0E0E0;
+  margin: 0px;
+  padding: 0px;
+}
+.txts {
+  padding-left: 30px;
+  padding-bottom: 20px;
+}
+.mainsp {
+  background-color: #CCE5FF;
+  padding-bottom: 20px;
+  padding-top: 10px;
+}
+.UPB {
+  width: 400px;
+  height: 250px;
+  border: 2px solid black;
+  padding: 20px;
+  margin: 30px auto;
+  text-align: center;
+  background-color: white;
+}
+.!post!{
+  width: 30px;
+}
+.footerback {
+  text-align: center;
+  padding-top: 20px;
+}
+.UPV {
+  width: 400px;
+  height: 250px;
+  border: 2px solid black;
+  padding: 20px;
+  margin: 30px auto;
+  text-align: center;
+  align-items: center;
+  background-color: white;
+}
